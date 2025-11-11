@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Prevención del Dengue — Recurso de Teleeducación</title>
+  <meta name="description" content="Recurso educativo sobre el Dengue. Causas, síntomas, prevención, tratamiento y evaluación del prototipo (escala Likert)." />
+  <style>
+    :root{
+      --bg:#f7fafc;
+      --card:#ffffff;
+      --muted:#6b7280;
+      --accent:#0ea5a4;
+      --accent-dark:#047c78;
+      --success:#10b981;
+      --danger:#ef4444;
+      --glass: rgba(255,255,255,0.6);
+      --radius:12px;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      background:linear-gradient(180deg,#e6fffa 0%, var(--bg) 50%);
+      color:#0f172a;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+      padding:24px;
+    }
+
+    .container{
+      max-width:1100px;
+      margin:0 auto;
+    }
+
+    header{
+      display:flex;
+      gap:16px;
+      align-items:center;
+      margin-bottom:20px;
+    }
+    .logo{
+      width:72px;
+      height:72px;
+      border-radius:14px;
+      background:linear-gradient(135deg,var(--accent),var(--accent-dark));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:white;
+      box-shadow: 0 6px 18px rgba(2,6,23,0.12);
+      flex-shrink:0;
+    }
+    .logo svg{width:40px;height:40px}
+    h1{font-size:20px;margin:0}
+    p.lead{margin:4px 0 0;color:var(--muted);font-size:14px}
+
+    nav{
+      display:flex;
+      gap:10px;
+      margin:18px 0 26px;
+      flex-wrap:wrap;
+    }
+    nav a{
+      text-decoration:none;
+      font-size:14px;
+      color:var(--accent-dark);
+      padding:8px 12px;
+      border-radius:10px;
+    }
+    nav a:hover{background:rgba(14,165,164,0.08)}
+
+    main{
+      display:grid;
+      gap:18px;
+      grid-template-columns: 1fr 360px;
+      align-items:start;
+    }
+    @media (max-width:960px){
+      main{grid-template-columns:1fr}
+      nav{justify-content:flex-start}
+    }
+
+    .card{
+      background:var(--card);
+      border-radius:var(--radius);
+      padding:18px;
+      box-shadow:0 8px 30px rgba(2,6,23,0.06);
+    }
+
+    .hero{
+      display:flex;
+      gap:16px;
+      align-items:center;
+    }
+    .hero .text h2{margin:0;font-size:18px}
+    .hero svg{width:120px;height:120px;flex-shrink:0}
+
+    h3{margin:0 0 8px;font-size:16px}
+    .muted{color:var(--muted);font-size:14px}
+
+    ul.bullets{padding-left:18px;margin:8px 0}
+    ul.bullets li{margin:8px 0}
+
+    .section{
+      margin-top:12px;
+      padding-top:8px;
+      border-top:1px dashed #eef2f7;
+    }
+
+    /* Form / Likert */
+    .form-group{margin-bottom:12px}
+    label.q{display:block;margin-bottom:8px;font-weight:600}
+    .likert{
+      display:flex;
+      gap:8px;
+      align-items:center;
+      justify-content:space-between;
+      background:#f8fafc;
+      padding:10px;border-radius:10px;
+    }
+    .likert button{
+      border:1px solid #e6eef0;
+      background:white;
+      padding:8px 10px;
+      border-radius:8px;
+      min-width:42px;
+      cursor:pointer;
+      font-weight:600;
+    }
+    .likert button.selected{
+      background:var(--accent);
+      color:white;
+      border-color:transparent;
+      box-shadow:0 6px 18px rgba(14,165,164,0.18);
+    }
+
+    .small-note{font-size:13px;color:var(--muted)}
+
+    /* Aside */
+    aside .card{position:sticky;top:24px}
+    .links a{display:block;padding:8px 0;color:var(--accent-dark);text-decoration:none}
+    .links a:hover{text-decoration:underline}
+
+    footer{
+      margin-top:22px;
+      text-align:center;color:var(--muted);font-size:13px;
+      padding:12px 0;
+    }
+
+    /* Buttons */
+    .btn{
+      display:inline-block;
+      background:var(--accent);
+      color:white;
+      padding:10px 14px;
+      border-radius:10px;
+      text-decoration:none;
+      border:0;
+      cursor:pointer;
+      font-weight:700;
+    }
+    .btn.ghost{
+      background:transparent;color:var(--accent-dark);
+      border:1px solid rgba(4,124,120,0.12);
+    }
+
+    /* accessibility focus */
+    a:focus, button:focus, input:focus{
+      outline:3px solid rgba(14,165,164,0.12);
+      outline-offset:2px;
+    }
+
+    .results{
+      margin-top:12px;
+      padding:12px;border-radius:10px;background:linear-gradient(180deg,#f0fdf4,#ffffff);
+      border:1px solid rgba(16,185,129,0.08);
+    }
+
+    .pill{display:inline-block;padding:6px 10px;border-radius:999px;background:#eefcf6;color:var(--success);font-weight:700;font-size:13px}
+
+    /* small helper */
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    @media (max-width:640px){.grid-2{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo" aria-hidden="true">
+        <!-- mosquito-ish icon (SVG) -->
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+          <path d="M3 7c2-2 6-3 9-3s7 1 9 3" stroke="rgba(255,255,255,0.9)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="12" cy="12" r="4" fill="rgba(255,255,255,0.12)"/>
+          <path d="M7 17c2 2 8 2 10 0" stroke="white" stroke-width="1.2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="text">
+        <h1>Prevención del Dengue</h1>
+        <p class="lead">Recurso educativo para teleeducación — contenido claro, conciso y evaluable.</p>
+      </div>
+    </header>
+
+    <nav aria-label="Navegación principal">
+      <a href="#inicio">Inicio</a>
+      <a href="#que-es">¿Qué es?</a>
+      <a href="#sintomas">Síntomas</a>
+      <a href="#prevencion">Prevención</a>
+      <a href="#tratamiento">Tratamiento</a>
+      <a href="#evaluacion">Evaluación</a>
+    </nav>
+
+    <main>
+      <!-- MAIN CONTENT -->
+      <section>
+        <article class="card" id="inicio">
+          <div class="hero" role="region" aria-labelledby="heroTitle">
+            <div class="text">
+              <h2 id="heroTitle">Cuida tu salud y la de tu comunidad</h2>
+              <p class="muted">El dengue es una enfermedad transmitida por mosquitos que puede prevenirse con acciones simples a nivel individual y comunitario.</p>
+              <p class="small-note">Contenido basado en guías públicas de salud. Enlaces oficiales al final.</p>
+            </div>
+            <!-- simple illustrative SVG -->
+            <svg viewBox="0 0 160 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="g" x1="0" x2="1">
+                  <stop offset="0" stop-color="#ecfeff"/><stop offset="1" stop-color="#cffafe"/>
+                </linearGradient>
+              </defs>
+              <rect x="0" y="0" width="160" height="120" rx="14" fill="url(#g)"/>
+              <g transform="translate(18,18)" fill="#036666">
+                <ellipse cx="40" cy="36" rx="20" ry="12" opacity="0.12"/>
+                <path d="M85 10c-5 0-9 4-9 9 0 6 9 18 9 18s9-12 9-18c0-5-4-9-9-9z" fill="#0ea5a4"/>
+                <circle cx="40" cy="36" r="8" fill="#06b6d4" opacity="0.14" />
+              </g>
+            </svg>
+          </div>
+
+          <div class="section" id="que-es" tabindex="-1">
+            <h3>¿Qué es el Dengue?</h3>
+            <p class="muted">El dengue es una enfermedad viral transmitida principalmente por la picadura del mosquito <em>Aedes aegypti</em>. Puede causar desde síntomas leves hasta formas graves que ponen en riesgo la vida.</p>
+            <ul class="bullets">
+              <li><strong>Transmisión:</strong> picadura del mosquito infectado. El mosquito se reproduce en agua estancada.</li>
+              <li><strong>Tipos:</strong> dengue clásico (leve) y dengue grave (con complicaciones hemorrágicas y falla orgánica).</li>
+            </ul>
+          </div>
+
+          <div class="section" id="sintomas" tabindex="-1">
+            <h3>Síntomas</h3>
+            <ul class="bullets">
+              <li>Fiebre alta súbita.</li>
+              <li>Dolor intenso de cabeza y detrás de los ojos.</li>
+              <li>Dolores musculares y articulares.</li>
+              <li>Erupción en la piel y sangrados leves (encías, nariz).</li>
+            </ul>
+            <p class="muted">Signos de alarma (buscar atención inmediata): dolor abdominal intenso, vómitos persistentes, sangrado prolongado, somnolencia o confusión, dificultad para respirar.</p>
+          </div>
+
+          <div class="section" id="prevencion" tabindex="-1">
+            <h3>Prevención — medidas prácticas</h3>
+            <p class="muted">Las acciones más efectivas son eliminar criaderos y protegerse de las picaduras.</p>
+            <div class="grid-2">
+              <div>
+                <h4 style="margin:8px 0">Medidas en el hogar</h4>
+                <ul class="bullets">
+                  <li>Eliminar o tapar recipientes con agua (llantas, baldes, platos de macetas).</li>
+                  <li>Vaciar y fregar los depósitos semanalmente.</li>
+                  <li>Tapar tanques y botellas.</li>
+                </ul>
+              </div>
+              <div>
+                <h4 style="margin:8px 0">Protección personal</h4>
+                <ul class="bullets">
+                  <li>Usar repelente adecuado y ropa que cubra brazos y piernas.</li>
+                  <li>Instalar mallas en puertas y ventanas.</li>
+                  <li>Participar en actividades comunitarias de control y limpieza.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="section" id="tratamiento" tabindex="-1">
+            <h3>Tratamiento y cuidados</h3>
+            <ul class="bullets">
+              <li>No existe un tratamiento antiviral específico; el manejo es de soporte.</li>
+              <li>Mantener hidratación adecuada y reposo.</li>
+              <li>Evitar la automedicación con antiinflamatorios como ibuprofeno o aspirina si hay sospecha de dengue (riesgo de sangrado).</li>
+              <li>Consultar al servicio de salud ante signos de alarma.</li>
+            </ul>
+          </div>
+
+        </article>
+
+        <!-- EVALUATION SECTION -->
+        <article class="card section" id="evaluacion" aria-labelledby="evalTitle">
+          <h3 id="evalTitle">Evaluación del prototipo (Escala Likert)</h3>
+          <p class="muted">Por favor responde las siguientes preguntas usando la escala 1 (Totalmente en desacuerdo) hasta 5 (Totalmente de acuerdo). Tus respuestas se guardarán en este navegador.</p>
+
+          <form id="likertForm" autocomplete="off" novalidate>
+            <div class="form-group">
+              <label class="q">1. Considero que la forma de la presentación de la información me motiva a estar atento de mi salud y me gustaría ver más de estos contenidos</label>
+              <div class="likert" role="radiogroup" aria-labelledby="">
+                <button type="button" data-q="q1" data-value="1" aria-pressed="false">1</button>
+                <button type="button" data-q="q1" data-value="2" aria-pressed="false">2</button>
+                <button type="button" data-q="q1" data-value="3" aria-pressed="false">3</button>
+                <button type="button" data-q="q1" data-value="4" aria-pressed="false">4</button>
+                <button type="button" data-q="q1" data-value="5" aria-pressed="false">5</button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="q">2. Opino que la información presentada en el prototipo que acabo de usar está organizada.</label>
+              <div class="likert">
+                <button type="button" data-q="q2" data-value="1">1</button>
+                <button type="button" data-q="q2" data-value="2">2</button>
+                <button type="button" data-q="q2" data-value="3">3</button>
+                <button type="button" data-q="q2" data-value="4">4</button>
+                <button type="button" data-q="q2" data-value="5">5</button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="q">3. Es fácil comprender la información que me suministra el prototipo que acabo de usar.</label>
+              <div class="likert">
+                <button type="button" data-q="q3" data-value="1">1</button>
+                <button type="button" data-q="q3" data-value="2">2</button>
+                <button type="button" data-q="q3" data-value="3">3</button>
+                <button type="button" data-q="q3" data-value="4">4</button>
+                <button type="button" data-q="q3" data-value="5">5</button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="q">4. Pienso que la información que contiene el prototipo que acabo de usar aclara mis inquietudes acerca de este tema.</label>
+              <div class="likert">
+                <button type="button" data-q="q4" data-value="1">1</button>
+                <button type="button" data-q="q4" data-value="2">2</button>
+                <button type="button" data-q="q4" data-value="3">3</button>
+                <button type="button" data-q="q4" data-value="4">4</button>
+                <button type="button" data-q="q4" data-value="5">5</button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="q">5. Creo que la información que me proporciona el prototipo que acabo de usar emplea un lenguaje fácil de entender.</label>
+              <div class="likert">
+                <button type="button" data-q="q5" data-value="1">1</button>
+                <button type="button" data-q="q5" data-value="2">2</button>
+                <button type="button" data-q="q5" data-value="3">3</button>
+                <button type="button" data-q="q5" data-value="4">4</button>
+                <button type="button" data-q="q5" data-value="5">5</button>
+              </div>
+            </div>
+
+            <div style="display:flex;gap:8px;align-items:center;margin-top:8px">
+              <button id="submitBtn" class="btn" type="button">Enviar respuesta</button>
+              <button id="clearBtn" class="btn ghost" type="button">Borrar respuestas</button>
+              <span class="small-note" style="margin-left:auto">Respuestas guardadas <span id="savedCount" class="pill">0</span></span>
+            </div>
+
+            <div id="resultArea" aria-live="polite"></div>
+          </form>
+        </article>
+
+      </section>
+
+      <!-- SIDEBAR -->
+      <aside>
+        <div class="card">
+          <h3>Recursos y enlaces oficiales</h3>
+          <p class="muted">Fuentes confiables para ampliar la información.</p>
+          <div class="links" aria-label="Enlaces a minsalud">
+            <a href="https://www.minsalud.gov.co/salud/publica/PET/Paginas/dengue.aspx" target="_blank" rel="noopener noreferrer">Dengue — Ministerio de Salud (Colombia)</a>
+            <a href="https://www.who.int/news-room/fact-sheets/detail/dengue-and-severe-dengue" target="_blank" rel="noopener noreferrer">Dengue — WHO (Organización Mundial de la Salud)</a>
+            <a href="#prevencion">Consejos de prevención</a>
+          </div>
+
+          <div class="section">
+            <h4>Breve mensaje para la comunidad</h4>
+            <p class="muted">Eliminar criaderos es un esfuerzo de todos. Revisar el entorno una vez a la semana puede prevenir múltiples casos.</p>
+            <p><strong>Acción rápida:</strong> Revisa y vacía recipientes con agua cada 7 días.</p>
+          </div>
+
+          <div class="section">
+            <h4>Créditos</h4>
+            <p class="muted">Recurso creado como prototipo educativo para actividad de teleeducación.</p>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      <div class="muted">Material de referencia: Ministerio de Salud - Colombia y OMS. Página creada como prototipo educativo.</div>
+    </footer>
+  </div>
+
+  <script>
+    // --- Likert form behavior & storage ---
+    (function(){
+      const allButtons = document.querySelectorAll('.likert button');
+      const submitBtn = document.getElementById('submitBtn');
+      const clearBtn = document.getElementById('clearBtn');
+      const resultArea = document.getElementById('resultArea');
+      const savedCount = document.getElementById('savedCount');
+
+      // Collect unique question ids
+      const qs = ['q1','q2','q3','q4','q5'];
+
+      function getFormState(){
+        const state = {};
+        qs.forEach(q => {
+          const sel = document.querySelector('.likert button[data-q="'+q+'"].selected');
+          state[q] = sel ? Number(sel.dataset.value) : null;
+        });
+        return state;
+      }
+
+      function setButtonSelection(button){
+        // remove existing for same q
+        const q = button.dataset.q;
+        document.querySelectorAll('.likert button[data-q="'+q+'"]').forEach(b=>{
+          b.classList.remove('selected');
+          b.setAttribute('aria-pressed','false');
+        });
+        button.classList.add('selected');
+        button.setAttribute('aria-pressed','true');
+      }
+
+      allButtons.forEach(btn=>{
+        btn.addEventListener('click', ()=> setButtonSelection(btn));
+        btn.addEventListener('keydown', (e)=>{
+          // allow keyboard selection with Enter/Space
+          if(e.key === 'Enter' || e.key === ' '){
+            e.preventDefault();
+            setButtonSelection(btn);
+          }
+        });
+      });
+
+      // Save to localStorage
+      function saveResponse(data){
+        const history = JSON.parse(localStorage.getItem('dengue_prot_responses') || '[]');
+        const item = {
+          timestamp: new Date().toISOString(),
+          answers: data
+        };
+        history.push(item);
+        localStorage.setItem('dengue_prot_responses', JSON.stringify(history));
+        updateSavedCount();
+      }
+
+      function updateSavedCount(){
+        const history = JSON.parse(localStorage.getItem('dengue_prot_responses') || '[]');
+        savedCount.textContent = history.length;
+      }
+
+      function clearResponses(){
+        localStorage.removeItem('dengue_prot_responses');
+        savedCount.textContent = 0;
+      }
+
+      function validate(state){
+        for(const k of qs){
+          if(state[k] === null) return false;
+        }
+        return true;
+      }
+
+      function renderResultSummary(history){
+        if(!history || history.length === 0){
+          resultArea.innerHTML = '';
+          return;
+        }
+        // show last submission summary
+        const last = history[history.length - 1];
+        const avg = (Object.values(last.answers).reduce((a,b)=>a+b,0) / qs.length).toFixed(2);
+        resultArea.innerHTML = `
+          <div class="results" role="status">
+            <div><strong>Respuesta guardada:</strong> ${new Date(last.timestamp).toLocaleString()}</div>
+            <div style="margin-top:6px" class="small-note">Promedio de la última evaluación: <strong>${avg}</strong></div>
+            <div style="margin-top:8px">
+              <a class="btn ghost" id="viewAllBtn" href="#" style="text-decoration:none">Ver todas las respuestas</a>
+            </div>
+          </div>
+        `;
+        const viewAllBtn = document.getElementById('viewAllBtn');
+        viewAllBtn && viewAllBtn.addEventListener('click', (e)=>{
+          e.preventDefault();
+          showAllResponses(history);
+        });
+      }
+
+      function showAllResponses(history){
+        // simple modal-like display (alert fallback)
+        if(!history || history.length === 0) return alert('No hay respuestas guardadas.');
+        let text = 'Respuestas guardadas:\\n\\n';
+        history.forEach((h, i)=>{
+          text += (i+1) + '. ' + new Date(h.timestamp).toLocaleString() + '\\n';
+          Object.entries(h.answers).forEach(([k,v])=>{
+            text += '   ' + k + ': ' + v + '\\n';
+          });
+          text += '\\n';
+        });
+        // show in a new window for readability
+        const w = window.open('', '_blank');
+        if(w){
+          const doc = w.document;
+          doc.write('<pre style="font-family:system-ui;padding:18px">' + escapeHtml(text) + '</pre>');
+          doc.close();
+        } else {
+          alert(text);
+        }
+      }
+
+      function escapeHtml(str){
+        return String(str).replace(/[&<>"]/g, function(s){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[s];});
+      }
+
+      submitBtn.addEventListener('click', ()=>{
+        const state = getFormState();
+        if(!validate(state)){
+          resultArea.innerHTML = '<div class="results" style="border-color:rgba(239,68,68,0.08);background:#fff7f7"><strong style="color:var(--danger)">Error:</strong> Por favor responda todas las preguntas antes de enviar.</div>';
+          return;
+        }
+        saveResponse(state);
+        const history = JSON.parse(localStorage.getItem('dengue_prot_responses') || '[]');
+        renderResultSummary(history);
+        // gentle visual confirmation
+        submitBtn.textContent = 'Enviado ✓';
+        setTimeout(()=> submitBtn.textContent = 'Enviar respuesta', 1600);
+      });
+
+      clearBtn.addEventListener('click', ()=>{
+        if(confirm('¿Borrar todas las respuestas guardadas en este navegador?')){
+          clearResponses();
+          renderResultSummary([]);
+          alert('Respuestas borradas.');
+        }
+      });
+
+      // On load: update count and render last summary
+      updateSavedCount();
+      renderResultSummary(JSON.parse(localStorage.getItem('dengue_prot_responses') || '[]'));
+    })();
+
+    // smooth scroll for nav links
+    document.querySelectorAll('nav a').forEach(a=>{
+      a.addEventListener('click', function(e){
+        e.preventDefault();
+        const href = this.getAttribute('href');
+        const el = document.querySelector(href);
+        if(el){
+          el.scrollIntoView({behavior:'smooth', block:'start'});
+          // focus for accessibility
+          setTimeout(()=> el.focus({preventScroll:true}), 600);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
